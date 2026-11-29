@@ -1,4 +1,4 @@
-Buku Tulis|B001|5
-Buku Tulis|B001|10
-Lem Kertas|B005|15
-Tolak Angin|B005|5
+2026-11-29 09:11:04|Es Krim Cup|B177|5
+2026-11-29 09:42:12|Selai Coklat|B195|8
+2026-11-29 09:49:17|Sabun Cuci Tangan|B090|10
+2026-11-29 09:50:46|Tas Sekolah|B046|10
