@@ -1,3 +1,4 @@
-123456|Langgeng|admin123|admin
-279325|Ash|abuhitam|gudang
-349791|Bon|bonnieblue|kasir
+559336|Langgeng|Admin123|admin|aktif
+894593|Fajrul|Kasir123|kasir|aktif
+938798|Hafiz|Gudang123|gudang|aktif
+370002|Sakha|Gudang123|gudang|aktif
