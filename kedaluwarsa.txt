@@ -1,0 +1,200 @@
+B001|Pensil|2028-12-31
+B002|Buku Tulis|2028-12-31
+B003|Telur|2026-04-10
+B004|Susu|2026-05-15
+B005|Tolak Angin|2027-10-20
+B006|Penghapus|2029-12-31
+B007|Lem Kertas|2027-08-15
+B008|Pulpen|2028-12-31
+B009|Penggaris|2030-12-31
+B010|Spidol Whiteboard|2027-06-30
+B011|Spidol Permanen|2027-06-30
+B012|Stabilo|2027-06-30
+B013|Pensil Warna 12|2029-12-31
+B014|Crayon 12|2029-12-31
+B015|Rautan Pensil|2030-12-31
+B016|Tipe-X Cair|2027-05-20
+B017|Tipe-X Kertas|2027-05-20
+B018|Stapler|2030-12-31
+B019|Isi Staples|2030-12-31
+B020|Gunting|2030-12-31
+B021|Cutter|2030-12-31
+B022|Lakban Bening|2028-01-01
+B023|Lakban Hitam|2028-01-01
+B024|Double Tape|2028-01-01
+B025|Klip Kertas|2030-12-31
+B026|Paper Clip Besar|2030-12-31
+B027|Map Plastik|2030-12-31
+B028|Map Snelhecter|2030-12-31
+B029|Amplop Putih|2030-12-31
+B030|Amplop Coklat|2030-12-31
+B031|Kertas HVS A4|2030-12-31
+B032|Kertas HVS F4|2030-12-31
+B033|Kertas Folio Bergaris|2030-12-31
+B034|Buku Tulis 38 Lembar|2030-12-31
+B035|Buku Tulis 58 Lembar|2030-12-31
+B036|Buku Gambar A4|2030-12-31
+B037|Buku Gambar A3|2030-12-31
+B038|Buku Agenda|2030-12-31
+B039|Buku Folio 100 Lembar|2030-12-31
+B040|Sticky Notes|2028-12-31
+B041|Penggaris Besi|2035-12-31
+B042|Jangka|2035-12-31
+B043|Busur Derajat|2035-12-31
+B044|Kalkulator Scientific|2030-12-31
+B045|Kalkulator Biasa|2030-12-31
+B046|Tas Sekolah|2030-12-31
+B047|Kotak Pensil|2030-12-31
+B048|Botol Minum|2030-12-31
+B049|Kotak Makan|2030-12-31
+B050|Air Mineral 600ml|2027-08-10
+B051|Air Mineral 1500ml|2027-08-10
+B052|Teh Botol|2026-11-30
+B053|Teh Kotak|2026-11-30
+B054|Teh Gelas|2026-10-15
+B055|Kopi Sachet|2027-12-31
+B056|Susu Coklat|2026-06-15
+B057|Susu Kotak|2026-06-15
+B058|Jus Jeruk|2026-07-20
+B059|Minuman Isotonik|2027-03-10
+B060|Roti Tawar|2026-04-05
+B061|Roti Coklat|2026-04-12
+B062|Roti Keju|2026-04-12
+B063|Biskuit Coklat|2027-05-15
+B064|Biskuit Kelapa|2027-05-15
+B065|Wafer Coklat|2027-08-20
+B066|Keripik Kentang|2026-09-10
+B067|Keripik Singkong|2026-09-10
+B068|Kacang Atom|2027-02-28
+B069|Permen Mint|2028-01-01
+B070|Permen Karet|2028-01-01
+B071|Coklat Batang|2027-04-30
+B072|Mie Instan Goreng|2027-01-15
+B073|Mie Instan Soto|2027-01-15
+B074|Mie Instan Ayam Bawang|2027-01-15
+B075|Bubur Instan|2026-12-31
+B076|Sarden Kaleng|2028-10-10
+B077|Kornet Kaleng|2028-10-10
+B078|Beras 5kg|2027-06-30
+B079|Gula Pasir 1kg|2028-12-31
+B080|Minyak Goreng 1L|2027-09-30
+B081|Tepung Terigu 1kg|2027-04-30
+B082|Garam Dapur|2030-12-31
+B083|Kecap Manis|2028-05-30
+B084|Saus Sambal|2027-11-30
+B085|Saus Tomat|2027-11-30
+B086|Teh Celup|2028-06-30
+B087|Kopi Bubuk|2027-12-31
+B088|Susu Kental Manis|2027-08-31
+B089|Sabun Mandi|2028-12-31
+B090|Sabun Cuci Tangan|2028-12-31
+B091|Sampo Sachet|2028-12-31
+B092|Pasta Gigi|2028-12-31
+B093|Sikat Gigi|2030-12-31
+B094|Tisu Wajah|2030-12-31
+B095|Tisu Gulung|2030-12-31
+B096|Masker|2029-12-31
+B097|Hand Sanitizer|2028-05-15
+B098|Deterjen Sachet|2028-12-31
+B099|Pewangi Pakaian|2028-12-31
+B100|Pembersih Lantai|2028-12-31
+B101|Sapu Lidi|2030-12-31
+B102|Kantong Plastik|2030-12-31
+B103|Baterai AA|2030-12-31
+B104|Baterai AAA|2030-12-31
+B105|Senter|2030-12-31
+B106|Charger HP|2030-12-31
+B107|Headset|2030-12-31
+B108|Flashdisk 16GB|2032-12-31
+B109|Pensil 2B|2028-12-31
+B110|Pensil Mekanik|2030-12-31
+B111|Isi Pensil Mekanik|2030-12-31
+B112|Pulpen Gel|2028-12-31
+B113|Pulpen Biru|2028-12-31
+B114|Pulpen Merah|2028-12-31
+B115|Pena Tinta|2028-12-31
+B116|Penghapus Pensil Warna|2029-12-31
+B117|Penghapus Papan Tulis|2029-12-31
+B118|Kapur Tulis|2030-12-31
+B119|Papan Jalan|2030-12-31
+B120|Buku Binder|2030-12-31
+B121|Kertas Binder|2030-12-31
+B122|Kertas Warna|2030-12-31
+B123|Kertas Origami|2030-12-31
+B124|Kertas Karton|2030-12-31
+B125|Kertas Manila|2030-12-31
+B126|Kertas Kado|2030-12-31
+B127|Pita Kado|2030-12-31
+B128|Lem Stik|2027-08-15
+B129|Lem Cair|2027-08-15
+B130|Lem Tembak|2027-08-15
+B131|Kertas Label|2030-12-31
+B132|Penjepit Kertas Besar|2030-12-31
+B133|Penjepit Kertas Kecil|2030-12-31
+B134|Paku Payung|2030-12-31
+B135|Bantalan Stempel|2030-12-31
+B136|Tinta Stempel|2028-12-31
+B137|Penggaris Segitiga|2030-12-31
+B138|Penggaris 30cm|2030-12-31
+B139|Penggaris Lipat|2030-12-31
+B140|Kompas Pelajar|2030-12-31
+B141|Map Kancing|2030-12-31
+B142|Map Bening|2030-12-31
+B143|Ordner|2030-12-31
+B144|Clipboard|2030-12-31
+B145|Buku Mewarnai|2030-12-31
+B146|Buku Cerita Anak|2030-12-31
+B147|Kamus Bahasa Inggris|2035-12-31
+B148|Atlas Dunia|2035-12-31
+B149|Celengan|2035-12-31
+B150|Topi Sekolah|2030-12-31
+B151|Dasi Sekolah|2030-12-31
+B152|Kaos Kaki Sekolah|2030-12-31
+B153|Ikat Pinggang|2030-12-31
+B154|Jas Hujan Plastik|2030-12-31
+B155|Payung Lipat|2030-12-31
+B156|Sandal Jepit|2030-12-31
+B157|Handuk Kecil|2030-12-31
+B158|Sapu Tangan|2030-12-31
+B159|Pita Rambut|2030-12-31
+B160|Jepit Rambut|2030-12-31
+B161|Sisir|2030-12-31
+B162|Cermin Kecil|2030-12-31
+B163|Kuku Gunting|2030-12-31
+B164|Cotton Bud|2030-12-31
+B165|Plester Luka|2028-12-31
+B166|Minyak Kayu Putih|2028-12-31
+B167|Balsem|2028-12-31
+B168|Obat Sakit Kepala|2028-12-31
+B169|Antiseptik Cair|2028-12-31
+B170|Kapas|2030-12-31
+B171|Vitamin C|2027-10-15
+B172|Permen Jahe|2028-01-01
+B173|Teh Hijau|2028-06-30
+B174|Susu Strawberry|2026-06-15
+B175|Susu Vanilla|2026-06-15
+B176|Yoghurt Cup|2026-04-20
+B177|Es Krim Cup|2026-05-10
+B178|Agar-agar Cup|2026-05-01
+B179|Puding Coklat|2026-04-25
+B180|Jelly Drink|2026-06-10
+B181|Roti Sobek|2026-04-05
+B182|Roti Pisang|2026-04-05
+B183|Donat|2026-04-06
+B184|Bolu Kukus|2026-04-06
+B185|Lontong Isi|2026-04-06
+B186|Pisang Goreng|2026-04-06
+B187|Gorengan Tempe|2026-04-06
+B188|Nasi Bungkus|2026-04-06
+B189|Nasi Goreng Bungkus|2026-04-06
+B190|Mie Goreng Bungkus|2026-04-06
+B191|Soto Ayam Bungkus|2026-04-06
+B192|Telur Asin|2026-04-20
+B193|Telur Puyuh|2026-04-15
+B194|Abon Sapi|2027-01-10
+B195|Selai Coklat|2027-08-30
+B196|Selai Strawberry|2027-08-30
+B197|Madu Sachet|2028-12-31
+B198|Sirup Marjan|2027-11-30
+B199|Sereal Sarapan|2027-05-30
+B200|Oatmeal Instan|2027-05-30
