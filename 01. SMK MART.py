@@ -35,6 +35,8 @@ def input_password(prompt="Password: "):
             if len(password) > 0:
                 password = password[:-1]
                 print('\b \b', end="", flush=True)
+        elif ch in (b'\x00', b'\xe0'):
+            msvcrt.getch() 
         else:
             try:
                 char = ch.decode('utf-8')
@@ -102,6 +104,13 @@ def muat_users():
                         "Password": data[2],
                         "Posisi": data[3],
                         "Status": data[4] if data[4] else "aktif"
+                    }
+                elif len(data) == 4:
+                    users[data[0]] = {
+                        "Nama": data[1],
+                        "Password": data[2],
+                        "Posisi": data[3],
+                        "Status": "aktif"
                     }
     except FileNotFoundError:  
         pass
@@ -242,7 +251,7 @@ def simpan_barang_keluar():
     with open(lokasi_file("barang_keluar.txt"), "w", encoding="utf-8") as file:
         for data in barang_keluar:
             file.write(
-                str(data.get("waktu", "")) + "|" +
+                str(data.get("waktu") or "") + "|" +
                 data["nama"] + "|" +
                 data["kode"] + "|" +
                 str(data["jumlah"]) + "|" +
@@ -773,7 +782,7 @@ def nonaktifkan_barang():
     print("Stok   :", barang["stok"])
 
     konfirmasi = input("Yakin ingin menonaktifkan barang ini? (y/t): ").lower().strip()
-    while konfirmasi not in ("y", "t").lower():
+    while konfirmasi not in ("y", "t"):
         konfirmasi = input("Yakin ingin menonaktifkan barang ini? (y/t): ").lower().strip()
    
     if konfirmasi == "t":
@@ -1597,7 +1606,7 @@ def edit_user():
 
     print("\nKosongkan input jika tidak ingin mengubah data.")
     nama_baru = bersihkan(input("Nama baru     : "))
-    password_baru = input_password("Password baru : ").strip()
+    password_baru = bersihkan(input_password("Password baru : ")).strip()
     posisi_baru = input("Posisi baru (admin/kasir/gudang): ").lower().strip()
 
     if password_baru and (
