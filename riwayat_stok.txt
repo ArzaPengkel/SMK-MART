@@ -1,0 +1,2 @@
+2026-12-01 10:06:11|Langgeng|Barang masuk|B188|Nasi Bungkus|20|10|30|Penambahan stok
+2026-12-01 10:22:53|Langgeng|Penjualan|B074|Mie Instan Ayam Bawang|100|-10|90|Transaksi penjualan

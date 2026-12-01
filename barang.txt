@@ -71,7 +71,7 @@ B070|Permen Karet|500|500|200|aktif
 B071|Coklat Batang|7000|8500|30|aktif
 B072|Mie Instan Goreng|3000|3500|100|aktif
 B073|Mie Instan Soto|3000|3200|100|aktif
-B074|Mie Instan Ayam Bawang|3000|3200|100|aktif
+B074|Mie Instan Ayam Bawang|3000|3200|90|aktif
 B075|Bubur Instan|3000|3500|30|aktif
 B076|Sarden Kaleng|10000|12000|20|aktif
 B077|Kornet Kaleng|15000|18000|12|aktif
@@ -186,6 +186,7 @@ B185|Lontong Isi|2000|3000|20|aktif
 B186|Pisang Goreng|1000|2000|30|aktif
 B187|Gorengan Tempe|1000|1000|60|aktif
 B188|Nasi Bungkus|8000|10000|20|aktif
+B188|Nasi Bungkus|8500|110000|10|aktif
 B189|Nasi Goreng Bungkus|10000|12000|15|aktif
 B190|Mie Goreng Bungkus|8000|10000|15|aktif
 B191|Soto Ayam Bungkus|11000|13000|10|aktif

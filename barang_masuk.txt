@@ -2,3 +2,4 @@
 2026-11-29 09:42:12|Selai Coklat|B195|8
 2026-11-29 09:49:17|Sabun Cuci Tangan|B090|10
 2026-11-29 09:50:46|Tas Sekolah|B046|10
+2026-12-01 10:06:11|Nasi Bungkus|B188|10
