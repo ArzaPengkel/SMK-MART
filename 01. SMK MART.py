@@ -1,6 +1,6 @@
 from datetime import datetime
 import os
-import getpass
+import msvcrt
 import random
 
 FOLDER_PROGRAM = os.path.dirname(os.path.abspath(__file__))
@@ -23,7 +23,6 @@ def konfirmasi(pesan):
         print("Masukkan y atau t.")
 
 def baca_tanggal(teks):
-    """Terima yyyy-MM-dd atau dd/MM/yyyy. Kembalikan string yyyy-MM-dd, atau None."""
     teks = teks.strip()
     for pola in ("%Y-%m-%d", "%d/%m/%Y", "%d-%m-%Y", "%d.%m.%Y"):
         try:
@@ -36,7 +35,6 @@ def stempel(detik=True):
     return datetime.now().strftime("%Y-%m-%d %H:%M:%S" if detik else "%Y-%m-%d %H:%M")
 
 def tambah_baris(nama_file, baris):
-    """Menambah satu baris di akhir file tanpa menulis ulang seluruhnya."""
     path = lokasi_file(nama_file)
     perlu_newline = False
     if os.path.exists(path) and os.path.getsize(path) > 0:
@@ -72,6 +70,7 @@ def cetak_tabel_barang(daftar, tampil_status=False):
     print(garis)
     print(header)
     print(garis)
+
     for i in range(len(daftar)):
         sel = [f" {nilai[i]:{rata}{w}} " for (_, rata, nilai), w in zip(kolom, lebar)]
         print("|" + "|".join(sel) + "|")
@@ -109,7 +108,6 @@ def muat_users():
 # ==========================================
 # FILE: BARANG  (satu baris = satu BATCH)
 # kode|nama|harga_beli|harga_jual|stok|status
-# Kode yang sama boleh muncul berkali-kali. Urutan baris = urutan FIFO.
 # ==========================================
 baris_salah_barang = 0
 contoh_baris_salah = ""
@@ -131,7 +129,7 @@ def muat_barang():
                             "stok": int(data[4]), "status": data[5],
                         })
                         continue
-                    if len(data) == 5:  # format lama: satu harga
+                    if len(data) == 5: 
                         harga = int(data[2])
                         data_barang.append({
                             "kode": data[0], "nama": data[1],
@@ -148,7 +146,6 @@ def muat_barang():
         pass
 
 def rapikan_batch():
-    """Buang batch berstok 0. Jika semua batch kosong, sisakan satu baris."""
     buang = set()
     for kode in daftar_kode():
         milik = batch_dari(kode)
@@ -180,7 +177,7 @@ def simpan_barang():
 
 # ==========================================
 # FILE: INFO BARANG (stok minimum & supplier per barang)
-# kode|stok_minimum|supplier   (stok_minimum kosong = ikut batas umum)
+# kode|stok_minimum|supplier 
 # ==========================================
 def muat_info_barang():
     try:
@@ -264,6 +261,7 @@ def muat_barang_masuk():
                             "waktu": data[3], "nama": data[0], "kode": data[1],
                             "jumlah": int(data[2])
                         })
+
                     elif len(data) == 4:
                         barang_masuk.append({
                             "waktu": data[0], "nama": data[1],
@@ -363,42 +361,6 @@ def muat_kedaluwarsa():
     except FileNotFoundError:
         pass
 
-def simpan_riwayat_stok():
-    with open(lokasi_file("riwayat_stok.txt"), "w", encoding="utf-8") as file:
-        for data in riwayat_stok:
-            file.write("|".join([
-                data["waktu"], data["pengguna"], data["aksi"], data["kode"],
-                data["nama"], str(data["sebelum"]), str(data["perubahan"]),
-                str(data["sesudah"]), data["catatan"].replace("|", "/")
-            ]) + "\n")
-
-def muat_riwayat_stok():
-    try:
-        with open(lokasi_file("riwayat_stok.txt"), "r", encoding="utf-8") as file:
-            for baris in file:
-                data = baris.rstrip("\n").split("|", 8)
-                if len(data) == 9:
-                    try:
-                        riwayat_stok.append({
-                            "waktu": data[0], "pengguna": data[1], "aksi": data[2],
-                            "kode": data[3], "nama": data[4],
-                            "sebelum": int(data[5]), "perubahan": int(data[6]),
-                            "sesudah": int(data[7]), "catatan": data[8]
-                        })
-                    except ValueError:
-                        pass
-    except FileNotFoundError:
-        pass
-
-def catat_perubahan_stok(kode, nama, aksi, sebelum, sesudah, catatan="-"):
-    riwayat_stok.append({
-        "waktu": stempel(), "pengguna": active_user_name or "Tidak diketahui",
-        "aksi": aksi, "kode": kode, "nama": nama,
-        "sebelum": sebelum, "perubahan": sesudah - sebelum, "sesudah": sesudah,
-        "catatan": bersihkan(str(catatan)) or "-"
-    })
-    simpan_riwayat_stok()
-
 def simpan_semua_data():
     simpan_users()
     simpan_barang()
@@ -408,7 +370,6 @@ def simpan_semua_data():
     simpan_stok_minimum()
     simpan_info_barang()
     simpan_kedaluwarsa()
-    simpan_riwayat_stok()
 
 
 # ==========================================
@@ -418,7 +379,7 @@ users = {}
 transaksi = []
 barang_masuk = []
 barang_keluar = []
-data_barang = []          # LIST BATCH, bukan dict
+data_barang = []         
 info_barang = {}
 tanggal_kedaluwarsa = {}
 riwayat_stok = []
@@ -433,11 +394,10 @@ muat_transaksi()
 muat_barang_masuk()
 muat_barang_keluar()
 muat_kedaluwarsa()
-muat_riwayat_stok()
 
 
 # ==========================================
-# HELPER BATCH
+# BATCH
 # ==========================================
 def barang_aktif(barang):
     return barang.get("status", "aktif") == "aktif"
@@ -452,7 +412,6 @@ def daftar_kode():
     return list(dict.fromkeys(b["kode"] for b in data_barang))
 
 def ringkas_barang():
-    """Satu baris tampilan per kode, digabung dari semua batch-nya."""
     hasil = []
     for kode in daftar_kode():
         milik = batch_dari(kode)
@@ -476,7 +435,6 @@ def buat_kode_barang():
     return "B" + str(terbesar + 1).zfill(3)
 
 def restok(kode, jumlah, harga_beli, harga_jual, kadaluwarsa=None):
-    """Harga sama -> gabung ke batch itu. Harga beda -> batch baru. Return True jika batch baru."""
     milik = batch_dari(kode)
     if not milik:
         return None
@@ -505,7 +463,6 @@ def restok(kode, jumlah, harga_beli, harga_jual, kadaluwarsa=None):
     return True
 
 def ambil_stok(kode, jumlah, ambil):
-    """FIFO. ambil=False hanya menghitung rincian. None jika stok tidak cukup."""
     hasil = []
     sisa = jumlah
     for b in batch_dari(kode):
@@ -523,7 +480,7 @@ def ambil_stok(kode, jumlah, ambil):
 
 
 # ==========================================
-# PILIH BARANG (pencarian token Python dipertahankan)
+# PILIH BARANG 
 # ==========================================
 def pilih_barang(prompt, status=None):
     while True:
@@ -586,10 +543,32 @@ def buat_id_user():
             return id_baru
 
 def input_password(prompt="Password: "):
-    try:
-        return getpass.getpass(prompt)
-    except Exception:
-        return input(prompt)
+    print(prompt, end="", flush=True)
+    password = ""
+
+    while True:
+        char = msvcrt.getch()
+
+        if char == b'\r':
+            print()
+            break
+
+        elif char == b'\x08':
+            if password:
+                password = password[:-1]
+                print("\b \b", end="", flush=True)
+
+        elif char == b'\x03':
+            raise KeyboardInterrupt
+
+        else:
+            try:
+                password += char.decode("utf-8")
+                print("*", end="", flush=True)
+            except UnicodeDecodeError:
+                pass
+
+    return password
 
 def daftar_akun(posisi_tetap=None):
     print("\n========================")
@@ -598,16 +577,23 @@ def daftar_akun(posisi_tetap=None):
     id_user = buat_id_user()
 
     while True:
-        nama_user = bersihkan(input("Nama: "))
-        if nama_user:
+        nama_user = bersihkan(input("Nama: (0 untuk batal): ")).title()
+        if nama_user == "0":
+            return
+        elif nama_user == "":
+            print("Nama User tidak boleh kosong.")
+        else:
             break
-        print("Nama User tidak boleh kosong.")
 
     while True:
-        password = bersihkan(input_password("Password: "))
+        password = bersihkan(input_password("Password: (0 untuk batal): "))
+        if password == "0":
+            return
         if len(password) < 8:
             print("Password minimal 8 karakter.")
             continue
+        if password == "":
+            return
         if not any(c.isdigit() for c in password):
             print("Password harus mengandung minimal 1 angka.")
             continue
@@ -651,6 +637,7 @@ def login():
         elif (login_id in users
               and users[login_id].get("Status", "aktif") == "aktif"
               and login_password == users[login_id]["Password"]):
+            
             print("\nLogin berhasil!")
             print("Nama   :", users[login_id]["Nama"])
             print("Posisi :", users[login_id]["Posisi"])
@@ -738,6 +725,7 @@ def pilih_batch(kode):
     milik = batch_dari(kode)
     if len(milik) == 1:
         return milik[0]
+    
     print(f"\n{kode} punya {len(milik)} batch (urutan FIFO):")
     for i, b in enumerate(milik, 1):
         print(f"{i}. Beli {rupiah(b['harga_beli'])} | Jual {rupiah(b['harga_jual'])} | Stok {b['stok']}")
@@ -783,6 +771,7 @@ def aktifkan_barang():
         print("Tidak ada barang yang berstatus nonaktif.")
         return
     print("\nDaftar Barang Nonaktif:")
+
     cetak_tabel_barang(sorted(nonaktif, key=lambda b: b["kode"]))
     barang = pilih_barang("\nCari barang yang ingin diaktifkan (kode/nama, 0 kembali): ", status="nonaktif")
     if barang is None:
@@ -864,7 +853,6 @@ def edit_barang():
         print("Dibatalkan.")
         return
 
-    stok_sebelum = total_stok(kode)
     nama_final = nama_baru.title() if nama_baru else batch["nama"]
     for b in batch_dari(kode):
         b["nama"] = nama_final
@@ -873,10 +861,6 @@ def edit_barang():
     batch["stok"] = angka["Stok"]
     info_barang[kode] = {"stok_minimum": minimum,
                          "supplier": supplier_baru if supplier_baru else info["supplier"]}
-
-    stok_sesudah = total_stok(kode)
-    if stok_sesudah != stok_sebelum:
-        catat_perubahan_stok(kode, nama_final, "Edit stok", stok_sebelum, stok_sesudah, "Edit data barang")
     simpan_barang()
     simpan_info_barang()
     print("\nData barang berhasil diedit!")
@@ -1051,7 +1035,7 @@ def transaksi_penjualan():
     print("     RINGKASAN BELANJA")
     print("============================")
     for p in rincian:
-        print(f"{p['nama']} x{p['jumlah']} @ {rupiah(p['harga_jual'])} = {rupiah(p['harga_jual'] * p['jumlah'])}")
+        print(f"{p['nama']} x{p['jumlah']} @ {rupiah(p['harga_jual'])} = {rupiah(p['harga_jual'] * p['jumlah'])}")  
     if len(rincian) > len(keranjang):
         print("(Harga berbeda per batch FIFO, jadi ada baris terpisah)")
     print("----------------------------")
@@ -1078,7 +1062,6 @@ def transaksi_penjualan():
     waktu_sekarang = stempel()
     baris_baru = []
     for item in keranjang:
-        sebelum = total_stok(item["kode"])
         potongan = ambil_stok(item["kode"], item["jumlah"], True)
         if potongan is None:
             print("Stok berubah, transaksi dibatalkan.")
@@ -1089,8 +1072,6 @@ def transaksi_penjualan():
                 "jumlah": p["jumlah"], "total": p["harga_jual"] * p["jumlah"],
                 "harga_beli": p["harga_beli"]
             })
-        catat_perubahan_stok(item["kode"], item["nama"], "Penjualan",
-                             sebelum, total_stok(item["kode"]), "Transaksi penjualan")
 
     transaksi.extend(baris_baru)
     simpan_barang()
@@ -1178,7 +1159,6 @@ def kelola_stok():
             print("Dibatalkan.")
             return
 
-        sebelum = total_stok(kode)
         batch_baru = restok(kode, jumlah, harga_beli, harga_jual, kadaluwarsa)
         simpan_barang()
         if kadaluwarsa:
@@ -1186,8 +1166,6 @@ def kelola_stok():
         barang_masuk.append({"waktu": stempel(), "nama": barang["nama"],
                              "kode": kode, "jumlah": jumlah})
         simpan_barang_masuk()
-        catat_perubahan_stok(kode, barang["nama"], "Barang masuk",
-                             sebelum, total_stok(kode), "Penambahan stok")
         print("Barang masuk berhasil dicatat.")
         if batch_baru:
             print("Harga berbeda dari stok sebelumnya -> dicatat sebagai batch terpisah.")
@@ -1219,7 +1197,6 @@ def kelola_stok():
             print("Dibatalkan.")
             return
 
-        sebelum = total_stok(kode)
         potongan = ambil_stok(kode, jumlah, True)
         if potongan is None:
             print("Stok tidak mencukupi.")
@@ -1232,8 +1209,6 @@ def kelola_stok():
                               "harga_beli": harga_rata, "kerugian": termasuk_kerugian})
         simpan_barang()
         simpan_barang_keluar()
-        catat_perubahan_stok(kode, barang["nama"], "Barang keluar",
-                             sebelum, total_stok(kode), alasan)
         if termasuk_kerugian:
             print("Barang keluar dicatat sebagai kerugian pada laporan laba/rugi.")
         else:
@@ -1283,13 +1258,12 @@ def peringatan_stok():
 def kelola_kedaluwarsa():
     while True:
         print("\n=== KELOLA TANGGAL KEDALUWARSA ===")
-        print("1. Atur tanggal kedaluwarsa barang")
-        print("2. Lihat peringatan kedaluwarsa")
+        print("1. Lihat peringatan kedaluwarsa")
         print("0. Kembali")
         pilih = input("Pilihan: ").strip()
         if pilih == "0":
             return
-        if pilih == "2":
+        if pilih == "1":
             peringatan_kedaluwarsa()
             continue
         if pilih != "1":
@@ -1643,6 +1617,7 @@ def dashboard_statistik():
     pendapatan = sum(d.get("total", 0) for d in transaksi)
     modal = sum(d.get("harga_beli", 0) * d.get("jumlah", 0) for d in transaksi)
     kerugian = 0
+
     for d in barang_keluar:
         if barang_keluar_termasuk_kerugian(d):
             harga = d.get("harga_beli")
@@ -1684,14 +1659,12 @@ if posisi is not None:
                 print("\n=== ADMIN ===")
                 print("1. Kelola Data Barang")
                 print("2. Tampilan Barang")
-                print("3. Kelola Stok Barang")
-                print("4. Transaksi Penjualan")
-                print("5. Laporan")
-                print("6. Peringatan Stok Minimum")
-                print("7. Kelola User")
-                print("8. Dashboard Statistik")
-                print("9. Kelola Kedaluwarsa")
-                print("10. Log Out Akun")
+                print("3. Laporan")
+                print("4. Peringatan Stok Minimum")
+                print("5. Kelola User")
+                print("6. Dashboard Statistik")
+                print("7. Kelola Kedaluwarsa")
+                print("8. Log Out Akun")
                 print("0. Keluar")
                 pilihan = input("Pilih menu: ").strip()
 
@@ -1700,20 +1673,16 @@ if posisi is not None:
                 elif pilihan == "2":
                     menu_tampilan_barang()
                 elif pilihan == "3":
-                    kelola_stok()
-                elif pilihan == "4":
-                    transaksi_penjualan()
-                elif pilihan == "5":
                     menu_laporan()
-                elif pilihan == "6":
+                elif pilihan == "4":
                     peringatan_stok()
-                elif pilihan == "7":
+                elif pilihan == "5":
                     menu_kelola_user()
-                elif pilihan == "8":
+                elif pilihan == "6":
                     dashboard_statistik()
-                elif pilihan == "9":
+                elif pilihan == "7":
                     kelola_kedaluwarsa()
-                elif pilihan == "10":
+                elif pilihan == "8":
                     if konfirmasi("Yakin ingin log out?"):
                         simpan_semua_data()
                         posisi = main_menu()
